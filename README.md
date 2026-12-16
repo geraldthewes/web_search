@@ -5,6 +5,14 @@ Command-line client for a [SearXNG](https://docs.searxng.org/)-compatible search
 ## Install
 
 ```bash
+curl -fsSL https://raw.githubusercontent.com/geraldthewes/web_search/main/install.sh | bash
+```
+
+This requires golang (go >= 1.26) on `PATH` and installs the binary to `$(go env GOPATH)/bin`. Make sure that directory is on your `PATH`.
+
+Alternatively:
+
+```bash
 go install github.com/geraldthewes/web_search@latest
 ```
 
