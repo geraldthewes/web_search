@@ -46,6 +46,22 @@ On the cluster that owns those names, the default is a cache in front of SearXNG
 
 `--stats` requests `GET {base}/stats` from the cache. It is not part of SearXNG.
 
+## Agent skill
+
+[`skills/web-search`](skills/web-search/SKILL.md) teaches an agent to search with `web_search` and read pages with [`web_fetch`](https://github.com/geraldthewes/readerlm-litserve#cli-tool). Install it with:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/geraldthewes/web_search/main/install-skill.sh | bash
+```
+
+This installs to `~/.agents/skills`, and to `~/.claude/skills` if `~/.claude` exists. For another agent, set `SKILLS_DIR`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/geraldthewes/web_search/main/install-skill.sh | SKILLS_DIR="$HOME/.hermes/skills" bash
+```
+
+It installs only the skill, and warns if either command is missing. The skill uses `CONSUL_HTTP_ADDR` to find both servers and defaults it to `http://consul.service.consul:8500` when unset. `SEARXNG_URL` and `READERLM_URL` override discovery.
+
 ## Development
 
 ```bash
